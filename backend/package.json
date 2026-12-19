@@ -1,0 +1,11 @@
+{
+  "name": "taoxianju-21-backend",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "陶仙居 #21 老顾客复购助手 · 产品版后端（会员核心 + LIP 账本镜像 + SQLite 持久化）",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@loyalty-interchange/reference": "0.1.2"
+  }
+}

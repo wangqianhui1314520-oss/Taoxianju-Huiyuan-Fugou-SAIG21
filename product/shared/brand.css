@@ -1,0 +1,15 @@
+/* 陶仙居品牌令牌：红色陶印 / 深青 / 米白，沿用旧版视觉。 */
+:root {
+  --txj-ink: #1b3a40;
+  --txj-muted: #6c7f7f;
+  --txj-teal: #1f5c63;
+  --txj-teal-dark: #17484e;
+  --txj-red: #b23a2e;
+  --txj-paper: #f6f2e9;
+  --txj-card: #fffdf8;
+  --txj-line: #e6dfd0;
+  --txj-ok: #1f7a4d;
+}
+/* 大字模式（老年客群）：放大基础字号与触点 */
+html.txj-big { font-size: 18px; }
+html.txj-big .van-cell, html.txj-big .van-button { font-size: 1.05em; }
