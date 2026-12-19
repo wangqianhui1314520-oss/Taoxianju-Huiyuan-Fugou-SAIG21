@@ -1,3 +1,47 @@
+
+# 陶仙居 · 老顾客复购助手（SAIG 2026 · #21 · T03）
+
+> 小店的老顾客复购助手：入会 / 退订一步完成，积分与券核销、复购率统计，店主端会员复购明细与核销台，顾客端会员卡与券包。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ✅ 达标 | `product/customer/` 顾客端（手机） + `product/owner/` 店主端 |
+| 🌗 白色 / 深色双主题 | ❌ 未做 | 当前仓库未见浅/深主题切换 |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开）——#21 的独立仓库（与 #18 语音记账分开） |
+| 🧾 代码管理 | ✅ 达标 | Git 历史（本轮建仓并推送），`backend/*tests*.mjs` 与 `backend/e2e21.mjs` 测试 |
+| 🤖 AI 模型声明 | ✅ 已写明 | 本地规则 + 可选 **DeepSeek**（`backend/configure-deepseek.ps1`、`deepseek-credentials.mjs`，含 `live.json` 实测），见 `模型接入与实测.md` |
+| 🖥️ 前后端分离 | ✅ 达标 | 前端 `product/`（customer / owner / shared）；后端 `backend/server21.mjs`（Node） |
+| 🗄️ 数据库 | ✅ 达标 | SQLite（`backend/store.mjs`） |
+| 🎬 演示视频 | ⚠️ 无视频 | `验收素材/截图-产品版/` 9 张 + `截图-新前端/` 5 张；`21号-一页说明.md`、`四单满分验收方案.md` |
+
+## 二、项目亮点
+
+- **入会 / 退订一步完成**：退订后零投递（`08-店主-营销退订拦截.png`）。
+- **积分和券核销正确**：店主核销台成功核销（04）、顾客券包（06）、我的订阅与流水（07）。
+- **复购率统计**：店主端会员复购明细与基线下钻（03 / 04）。
+- **AI 只做辅助**：DeepSeek 实测证据在 `evidence/`；`四单满分验收方案.md` 对齐四条验收标准。
+- 本仓库为 #21 独立项目（`21会员助手.html`、`product/`、`backend/member.mjs` 等）；#18 语音记账见另一个仓库 `Taoxianju-Canyin-Zhushou-SAIG18`。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明 |
+| `21会员助手.html` | 21 会员复购助手单页入口 |
+| `模型联调版.html` / `交互提案.html` | 接入模型联调版 / 交互提案原型 |
+| `21号-一页说明.md` / `四单满分验收方案.md` / `模型接入与实测.md` | 一页说明 / 验收方案 / 模型实测 |
+| `product/` | 新前端工程：`customer/`（顾客端）、`owner/`（店主端）、`shared/`、`build.mjs`、`package.json`（node_modules 不入库） |
+| `backend/` | Node 后端：`server21.mjs`（21 服务）、`member.mjs`（会员逻辑）、`assistant.mjs`、`live.mjs`、`store.mjs`（SQLite）、`ui21.js`、各类测试（`member-tests.mjs`、`e2e21.mjs`、`verify.mjs`、`text-benchmark.mjs` 等）、`configure*.ps1`、`credentials*.mjs` |
+| `验收素材/` | 截图（`截图-产品版/`、`截图-新前端/`）、`30天账本.csv`、`会员订单.csv`、`会员边界.csv`、`复算.py`、`用例说明.md` |
+| `evidence/` | `live.json`、`text-first.json`、`text-retest.json`、`model.patch`、`rollback-copy.html` |
+| `启动联调.cmd` / `ROLLBACK.sh` / `VERIFICATION.txt` | 启动、回滚与验证记录 |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # 陶仙居 · AI 餐饮经营助手
 
 > **参赛成品指引（#21 老顾客复购助手 · 产品版 v2.0）**：双击上级目录的 `启动21号联调.cmd` → 打开 http://127.0.0.1:8718/ 。落地页给两个角色入口：**顾客端 H5** `/m/`（Vant 三 tab）、**店主控制台** `/admin/`（Naive UI 左导航 + 独立核销台 + 复购率下钻 + 引擎对账）；`/legacy` 为旧版 `21会员助手.html` 回滚。后端在保留本地积分内核与全部红线/测试的前提下，嵌入 LIP 开源忠诚度引擎做账本镜像并落 SQLite 持久化（重启不丢，重置为显式操作）。一页说明见 [`21号-一页说明.md`](./21号-一页说明.md)。
